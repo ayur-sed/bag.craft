@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина | BAG.CRAFT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo"><a href="index.html">BAG.CRAFT</a></div>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="constructor.html">Создать сумку</a>
+            <a href="track.html">Отследить заказ</a>
+            <a href="cart.html" class="active">Корзина (<span class="cart-badge" id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Оформление заказа</h1>
+
+        <div class="checkout-grid">
+            <section class="panel">
+                <h2>Ваш заказ</h2>
+                <div id="cartItems"></div>
+                <div class="cart-total">
+                    <span>Итого к оплате:</span>
+                    <strong id="cartTotal">0 ₽</strong>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Данные получателя</h2>
+                <form id="checkoutForm" onsubmit="return checkout()">
+                    <div class="form-group">
+                        <label>Имя и Фамилия *</label>
+                        <input type="text" id="customerName" placeholder="Иванова Мария">
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон *</label>
+                        <input type="tel" id="customerPhone" placeholder="+7 (999) 000-00-00">
+                        <small>Только цифры, 10–11 знаков</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="customerEmail" placeholder="mail@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Адрес доставки *</label>
+                        <textarea id="customerAddress" rows="3" placeholder="Город, улица, дом, квартира"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-100" id="checkoutBtn">Подтвердить заказ</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <div id="toast"></div>
+    <script src="script.js"></script>
+    <script>renderCart(); updateCartBadge();</script>
+</body>
+</html>

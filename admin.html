@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | BAG.CRAFT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header admin-header">
+        <div class="logo">BAG.CRAFT ADMIN</div>
+        <nav>
+            <a href="index.html">Вернуться на сайт</a>
+            <a href="#" id="logoutBtn" onclick="logout()" style="display:none">Выйти</a>
+        </nav>
+    </header>
+
+    <!-- Вход по паролю -->
+    <div class="login-box" id="loginGate">
+        <h2>Панель автора</h2>
+        <p style="color:var(--muted)">Введите пароль, чтобы управлять магазином</p>
+        <input type="password" id="adminPass" placeholder="Пароль" onkeydown="if(event.key==='Enter') tryLogin()">
+        <br>
+        <button class="btn-primary" onclick="tryLogin()">Войти</button>
+    </div>
+
+    <main class="container" id="adminPanel" style="display:none">
+        <h1>Панель управления</h1>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="products" onclick="switchTab('products')">📦 Товары</button>
+            <button class="tab-btn" data-tab="types" onclick="switchTab('types')">🧵 Типы сумок</button>
+            <button class="tab-btn" data-tab="colors" onclick="switchTab('colors')">🎨 Цвета тканей</button>
+            <button class="tab-btn" data-tab="orders" onclick="switchTab('orders')">📋 Заказы</button>
+            <button class="tab-btn" data-tab="look" onclick="switchTab('look')">🖼️ Оформление</button>
+        </div>
+
+        <!-- Товары -->
+        <section class="panel tab-panel active" id="tab-products">
+            <h2>Каталог товаров</h2>
+            <p style="font-size:.9rem">Название придумываете вы. Клик по фото — удалить его, «+» — добавить (до 5 на товар).</p>
+            <table id="adminProducts">
+                <thead>
+                    <tr><th>Фото</th><th>Название</th><th>Тип</th><th>Цена</th><th>Материал</th><th>Описание</th><th>В наличии</th><th></th></tr>
+                </thead>
+                <tbody><!-- JS --></tbody>
+            </table>
+            <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:20px">
+                <h3>Добавить новый товар</h3>
+                <div class="admin-form">
+                    <input type="text" id="newProdName" placeholder="Название, например: Шопер «Луговой»">
+                    <select id="newProdType"></select>
+                    <input type="number" id="newProdPrice" placeholder="Цена, ₽">
+                    <input type="text" id="newProdMaterial" placeholder="Материал: лён, хлопок…">
+                    <textarea id="newProdDesc" rows="2" placeholder="Описание для карточки"></textarea>
+                    <button type="button" class="btn-primary" onclick="addProduct()">Добавить в каталог</button>
+                </div>
+                <small>Фото можно загрузить после сохранения товара — кнопкой «+» в таблице.</small>
+            </div>
+        </section>
+
+        <!-- Типы -->
+        <section class="panel tab-panel" id="tab-types">
+            <h2>Типы сумок</h2>
+            <p style="font-size:.9rem">Группы, по которым модели показываются в конструкторе.</p>
+            <div id="typesList"></div>
+            <div style="display:flex;gap:.6rem;margin-top:1rem;max-width:340px">
+                <input type="text" id="newTypeName" placeholder="Новый тип: Сумки через плечо">
+                <button class="btn-primary" onclick="addType()">+</button>
+            </div>
+        </section>
+
+        <!-- Цвета -->
+        <section class="panel tab-panel" id="tab-colors">
+            <h2>Цвета тканей</h2>
+            <p style="font-size:.9rem">Появилась новая ткань — добавьте её здесь. Выключенный переключатель = «скоро будет» у покупателя.</p>
+            <div id="colorsList"></div>
+            <div style="display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap;max-width:420px">
+                <input type="color" id="newColorHex" value="#A8BFA8" style="width:52px;height:42px">
+                <input type="text" id="newColorName" placeholder="Название цвета" style="flex:1;min-width:160px">
+                <button class="btn-primary" onclick="addColor()">Добавить</button>
+            </div>
+        </section>
+
+        <!-- Заказы -->
+        <section class="panel tab-panel" id="tab-orders">
+            <h2>Заказы клиентов</h2>
+            <p style="font-size:.9rem">Здесь видны эскизы вышивки (жёлтая рамка), референсы (пунктир), фото товара, состав и контакты. Меняйте статус и срок — покупатель увидит это по номеру заказа.</p>
+            <div id="ordersList"></div>
+        </section>
+
+        <!-- Оформление -->
+        <section class="panel tab-panel" id="tab-look">
+            <h2>Фон сайта</h2>
+            <p style="font-size:.9rem">Загрузите своё фото — оно станет фоном всех страниц под кремовой вуалью, чтобы текст оставался читаемым.</p>
+            <div id="bgPreviewWrap"></div>
+            <label class="btn-primary" style="display:inline-block;cursor:pointer">
+                Загрузить фон <input type="file" accept="image/*" style="display:none" onchange="uploadBg(this)">
+            </label>
+            <button class="btn-secondary" id="resetBgBtn" onclick="resetBg()" style="margin-left:.5rem;display:none">Сбросить фон</button>
+        </section>
+    </main>
+
+    <div id="toast"></div>
+    <script src="script.js"></script>
+    <script>renderAdminGate(); if(isAdmin()) renderAdmin(); switchTab('products');</script>
+</body>
+</html>

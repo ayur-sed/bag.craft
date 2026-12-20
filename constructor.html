@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор сумки | BAG.CRAFT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo"><a href="index.html">BAG.CRAFT</a></div>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="constructor.html" class="active">Создать сумку</a>
+            <a href="track.html">Отследить заказ</a>
+            <a href="cart.html">Корзина (<span class="cart-badge" id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="constructor-container">
+        <h1>Создайте свою сумку</h1>
+
+        <form id="bagConstructor" class="constructor-form">
+            <fieldset>
+                <legend>1. Выберите модель</legend>
+                <div id="modelOptions"></div>
+            </fieldset>
+
+            <fieldset id="materialSection" style="display:none;">
+                <legend>2. Цвет ткани</legend>
+                <p>Модель: <strong id="chosenModel"></strong></p>
+                <div class="color-palette" id="colorPalette"></div>
+            </fieldset>
+
+            <fieldset id="decorSection" style="display:none;">
+                <legend>3. Декор и вышивка</legend>
+                <label><input type="radio" name="decor" value="none" checked> Без декора</label>
+                <label><input type="radio" name="decor" value="embroidery"> Вышивка (+500 ₽)</label>
+                <label><input type="radio" name="decor" value="knitting"> Вязаные элементы (+700 ₽)</label>
+
+                <div id="sketchBlock" style="display:none;">
+                    <p style="margin-top:.8rem;font-weight:700">Ваш эскиз вышивки — нарисуйте прямо здесь или загрузите картинку-основу:</p>
+                    <div class="sketch-wrap">
+                        <canvas id="sketchCanvas"></canvas>
+                        <div class="sketch-tools">
+                            <div class="dot sel" data-c="#7D2E33" style="background:#7D2E33"></div>
+                            <div class="dot" data-c="#E8B84B" style="background:#E8B84B"></div>
+                            <div class="dot" data-c="#8DA99E" style="background:#8DA99E"></div>
+                            <div class="dot" data-c="#F3C6C0" style="background:#F3C6C0"></div>
+                            <div class="dot" data-c="#5C7291" style="background:#5C7291"></div>
+                            <label>Толщина <input type="range" id="brushSize" min="2" max="24" value="6" style="width:90px"></label>
+                            <button type="button" class="btn-secondary btn-sm" id="eraserBtn">Ластик</button>
+                            <button type="button" class="btn-secondary btn-sm" id="undoBtn">Отменить</button>
+                            <button type="button" class="btn-secondary btn-sm" id="clearBtn">Очистить</button>
+                            <label class="btn-secondary btn-sm" style="display:inline-block;cursor:pointer">
+                                Загрузить картинку <input type="file" id="sketchFile" accept="image/*" style="display:none">
+                            </label>
+                        </div>
+                    </div>
+                    <small>Рисуйте мышкой или пальцем. Можно подложить фото и дорисовать поверх — для вышивки нужен один эскиз.</small>
+                </div>
+            </fieldset>
+
+            <fieldset id="hardwareSection" style="display:none;">
+                <legend>4. Фурнитура</legend>
+                <label>Застёжка:</label>
+                <select id="claspSelect">
+                    <option value="none">Без застёжки</option>
+                    <option value="fermuar">Фермуар (+200 ₽)</option>
+                    <option value="zipper">Молния (+100 ₽)</option>
+                </select>
+                <label>Ремешок или цепочка:</label>
+                <select id="strapSelect">
+                    <option value="none">Без ремешка</option>
+                    <option value="leather">Кожаный ремешок (+300 ₽)</option>
+                    <option value="chain">Цепочка (+450 ₽)</option>
+                </select>
+            </fieldset>
+
+            <fieldset>
+                <legend>5. Референсы сумки (по желанию)</legend>
+                <p style="font-size:.9rem;color:var(--muted)">Покажите, как должна выглядеть сумка: до 4 фотографий-примеров.</p>
+                <label class="btn-secondary btn-sm" style="display:inline-block;cursor:pointer;margin-top:.4rem">
+                    + Добавить референс <input type="file" id="refInput" accept="image/*" multiple style="display:none">
+                </label>
+                <div class="ref-grid" id="refGrid"></div>
+            </fieldset>
+
+            <div class="order-summary">
+                <h3>Итого: <span id="totalPrice">0</span> ₽</h3>
+                <button type="submit" class="btn-mustard" id="addToCartBtn" disabled>Добавить в корзину</button>
+            </div>
+        </form>
+    </main>
+
+    <div id="toast"></div>
+    <script src="script.js"></script>
+    <script>initConstructor(); updateCartBadge();</script>
+</body>
+</html>

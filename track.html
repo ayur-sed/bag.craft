@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отследить заказ | BAG.CRAFT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo"><a href="index.html">BAG.CRAFT</a></div>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="constructor.html">Создать сумку</a>
+            <a href="track.html" class="active">Отследить заказ</a>
+            <a href="cart.html">Корзина (<span class="cart-badge" id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Отследить заказ</h1>
+        <div class="track-box">
+            <p>Введите номер заказа — он выглядит как <strong>SK-12345</strong> и был показан после оформления.</p>
+            <div style="display:flex;gap:.6rem;margin-top:1rem;justify-content:center">
+                <input type="text" id="trackInput" placeholder="SK-12345" style="max-width:220px">
+                <button class="btn-primary" onclick="showTrack()">Найти</button>
+            </div>
+            <div id="trackResult"></div>
+        </div>
+    </main>
+
+    <div id="toast"></div>
+    <script src="script.js"></script>
+    <script>renderTrack(); updateCartBadge();</script>
+</body>
+</html>

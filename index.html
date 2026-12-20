@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAG.CRAFT — Магазин авторских сумок</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">BAG.CRAFT</div>
+        <nav>
+            <a href="index.html" class="active">Главная</a>
+            <a href="constructor.html">Создать сумку</a>
+            <a href="track.html">Отследить заказ</a>
+            <a href="cart.html">Корзина (<span class="cart-badge" id="cartCount">0</span>)</a>
+            <a href="admin.html" style="font-size:12px;opacity:.6">Админ</a>
+        </nav>
+    </header>
+
+    <main class="hero-section">
+        <div class="hero-panel">
+            <h1>Сумки, полные неба</h1>
+            <p>Шьём вручную, вышиваем по твоему эскизу, выбираем ткань вместе</p>
+            <a href="constructor.html" class="btn-mustard">Собрать свою сумку</a>
+        </div>
+        <div class="hero-scallop"></div>
+
+        <section class="section">
+            <h2 class="section-title">Сделано медленно,<br>сшито руками</h2>
+            <svg class="wavy" viewBox="0 0 120 10"><path d="M2 6 Q 12 1 22 6 T 42 6 T 62 6 T 82 6 T 102 6 T 118 6"/></svg>
+            <p class="section-sub">Авторские сумки и аксессуары — каждая вещь в единственном экземпляре</p>
+
+            <div class="catalog-grid" id="catalogGrid"><!-- товары из админки --></div>
+        </section>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>🎨 Индивидуальный дизайн</h3>
+                <p>Вышивка, вязаные элементы, выбор цвета ткани и фурнитуры</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚡ Быстрый расчёт</h3>
+                <p>Цена обновляется мгновенно при каждом изменении</p>
+            </div>
+            <div class="feature-card">
+                <h3>📦 Отслеживание заказа</h3>
+                <p>Номер заказа — и видно, на каком этапе ваша сумка</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модалка товара -->
+    <div class="modal-overlay" id="productModal" onclick="if(event.target===this) closeModal()">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+    <script src="script.js"></script>
+    <script>renderCatalog(); updateCartBadge();</script>
+</body>
+</html>
